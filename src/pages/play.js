@@ -113,7 +113,7 @@ function renderGameState() {
             }
         }
 
-        tableHtml += renderer.renderHand(cards, pos, faceDown, playable);
+        tableHtml += renderer.renderHand(cards, pos, faceDown, playable, isDummy);
     }
 
     // Trick area
@@ -257,14 +257,21 @@ async function handleCardPlay(player, card) {
 
     renderGameState();
 
-    if (engine.currentTrick.length === 0 && engine.phase === 'playing') {
-        // Trick just completed
-        const lastTrick = engine.tricks[engine.tricks.length - 1];
-        const winnerName = lastTrick.winner === 'south' ? '나 (South)' : lastTrick.winner;
+    if (engine.currentTrick.length === 4) {
+        // Wait 1 second to show the 4th card
+        await new Promise(resolve => setTimeout(resolve, 1000));
 
-        await tutorial.show('trick_won',
-            `<strong>${winnerName}</strong>가 트릭 ${lastTrick.number}을 땄습니다! (N-S: ${engine.nsTricks} / E-W: ${engine.ewTricks})`
-        );
+        engine.resolveTrick();
+        renderGameState();
+
+        if (engine.phase === 'playing') {
+            const lastTrick = engine.tricks[engine.tricks.length - 1];
+            const winnerName = lastTrick.winner === 'south' ? '나 (South)' : lastTrick.winner;
+
+            await tutorial.show('trick_won',
+                `<strong>${winnerName}</strong>가 트릭 ${lastTrick.number}을 땄습니다! (N-S: ${engine.nsTricks} / E-W: ${engine.ewTricks})`
+            );
+        }
     }
 
     if (engine.phase === 'scoring') {

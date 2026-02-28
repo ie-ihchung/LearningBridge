@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,15 @@
   <meta name="description" content="아시안게임에서 사용되는 듀플리케이트 브릿지 규칙을 단계별로 배우고, 인터랙티브 게임으로 실력을 키워보세요.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Javascript Cache Buster for CSS to ensure Dummy styles load -->
+  <script>
+    document.write('<link rel="stylesheet" href="style.css?v=' + new Date().getTime() + '">');
+  </script>
 </head>
+
 <body>
   <nav id="main-nav">
     <div class="nav-brand">
@@ -31,6 +38,7 @@
     <p>브릿지 마스터 &copy; 2026 | 아시안게임 듀플리케이트 브릿지 규칙 기반</p>
   </footer>
 
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/main.js?v=2"></script>
 </body>
+
 </html>

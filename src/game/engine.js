@@ -202,7 +202,6 @@ export class BridgeEngine {
         this.currentTrick.push({ player: this.currentPlayer, card });
 
         if (this.currentTrick.length === 4) {
-            this.resolveTrick();
             return true;
         }
 
